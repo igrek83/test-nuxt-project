@@ -1,0 +1,51 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  list-style-type: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  transition-timing-function: ease-in-out;
+}
+
+body {
+  font-family: var(--font-main), 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  width: -webkit-calc(100vw - (100vw - 100%));
+  width: calc(100vw - (100vw - 100%));
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  min-width: 375px;
+  margin: 0 auto;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  align-items: center;
+  max-width: 1920px;
+  width: 100%;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
