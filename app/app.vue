@@ -1,10 +1,9 @@
-<script setup lang="ts">
-</script>
 <template>
-  <div>
+  <NuxtLayout>
+    <NuxtPage />
     <NuxtRouteAnnouncer />
     <NuxtWelcome />
-  </div>
+  </NuxtLayout>
 </template>
 
 <style src="styles/all.css" lang="css" />
