@@ -1,0 +1,41 @@
+@mixin large-desktop-screen() {
+  @media all and (max-width: 1599px) {
+    @content;
+  }
+}
+
+@mixin medium-desktop-screen() {
+  @media all and (max-width: 1439px) {
+    @content;
+  }
+}
+
+@mixin small-desktop-screen() {
+  @media all and (max-width: 1279px) {
+    @content;
+  }
+}
+
+@mixin desktop-tablet-screen() {
+  @media all and (max-width: 1023px) {
+    @content;
+  }
+}
+
+@mixin tablet-screen() {
+  @media all and (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin mobile-screen() {
+  @media all and (max-width: 550px) {
+    @content;
+  }
+}
+
+@mixin mini-mobile-screen() {
+  @media all and (max-width: 450px) {
+    @content;
+  }
+}

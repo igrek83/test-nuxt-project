@@ -1,4 +1,8 @@
 import { fileURLToPath } from 'url';
+import { viteConfig } from './config/vite';
+import { headConfig } from './config/head';
+
+const isDev: boolean = process.env.NODE_ENV !== 'production';
 
 export default defineNuxtConfig({
   devServer: {
@@ -6,7 +10,7 @@ export default defineNuxtConfig({
   },
 
   devtools: {
-    enabled: true,
+    enabled: isDev,
   },
 
   $production: {
@@ -34,74 +38,20 @@ export default defineNuxtConfig({
   ],
 
   features: {
-    inlineStyles: false,
+    inlineStyles: true,
   },
 
-  vite: {
-    optimizeDeps: {
-      exclude: ['class-validator'],
-    },
-
-    json: {
-      stringify: true,
-    },
-
-    build: {
-      assetsInlineLimit: 4096,
-      manifest: true,
-      cssMinify: true,
-      minify: 'terser',
-      reportCompressedSize: true,
-      cssCodeSplit: true,
-      rollupOptions: {
-        output: {
-          manualChunks: (id: string) => {
-            const chunks = ['nuxt', 'vue','vue-router'];
-            if (id.includes('node_modules')) {
-              for (const chunk of chunks) {
-                if (id.includes(chunk)) {
-                  return chunk;
-                }
-              }
-            }
-          },
-        },
-      },
-    },
-
-    css: {
-      modules: {
-        localsConvention: 'camelCase',
-        generateScopedName: '[hash:base64:16]',
-      },
-
-      preprocessorOptions: {
-        scss: {
-          additionalData:
-            '@use "@/assets/styles/_variables.scss" as *; ' +
-            '@use "@/assets/styles/_mixins.scss" as *;'
-        },
-      },
-    },
-  },
+  vite: viteConfig,
 
   app: {
     rootId: 'root',
-    head: {
-      htmlAttrs: {
-        lang: 'ru',
-      },
-      title: 'test-nuxt-project',
-      meta: [
-        { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width' },
-        { 'http-equiv': 'Cache-Control', content: 'no-store' },
-        { name: 'description', content: 'test-nuxt-project'
-        }
-      ],
-      link: [],
-      script: [],
-    },
+    head: headConfig,
+  },
+
+  runtimeConfig: {
+    public: {
+      backendUrl: process.env.NUXT_PUBLIC_BACKEND_URL ?? '/',
+    }
   },
 
   compatibilityDate: '2025-07-15',
